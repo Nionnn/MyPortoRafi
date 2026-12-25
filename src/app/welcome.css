@@ -1,0 +1,90 @@
+.welcome-splash { display: none; }
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .portfolio-page:not([data-skip-welcome]):not(:has(:target)) {
+    --welcome-offset: .97s;
+  }
+
+  .portfolio-page:not([data-skip-welcome]):not([data-welcome-done]):not(:has(:target)) .welcome-splash {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 52%, #162b46 0%, #0d161f 42%, #090d10 80%);
+    animation: welcome-away .72s 1.17s cubic-bezier(.72, 0, .22, 1) both;
+  }
+
+  .welcome-card {
+    --welcome-easing: cubic-bezier(.2, .86, .29, 1);
+    width: min(90vw, 900px);
+    display: grid;
+    justify-items: center;
+    gap: clamp(17px, 3vw, 25px);
+    text-align: center;
+    animation: welcome-card-away .47s 1.26s ease-out both;
+  }
+
+  .welcome-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c0cfe5;
+    font: 500 clamp(11px, 1.6vw, 15px)/1.45 var(--font-mono), monospace;
+    letter-spacing: .15em;
+    animation: welcome-caption-in .48s .08s var(--welcome-easing) both;
+  }
+  .welcome-caption::before, .welcome-caption::after {
+    content: "";
+    width: clamp(12px, 3.7vw, 46px);
+    height: 1px;
+    background: #52749c;
+  }
+
+  .welcome-name {
+    white-space: nowrap;
+    font-size: clamp(32px, 10.6vw, 112px);
+    font-weight: 700;
+    letter-spacing: -.065em;
+    line-height: 1.04;
+    color: #f6f8ff;
+  }
+  .welcome-letter {
+    display: inline-block;
+    animation: welcome-letter-in .57s calc(.10s + var(--letter) * .035s) var(--welcome-easing) both;
+  }
+  .welcome-letter.is-blue { color: #77baff; }
+
+  .welcome-rule {
+    display: block;
+    width: clamp(58px, 18vw, 200px);
+    height: 2px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, #468dfb, #9dd7ff);
+    animation: welcome-rule-in .67s .36s var(--welcome-easing) both;
+  }
+}
+
+@keyframes welcome-letter-in {
+  from { opacity: 0; transform: translate3d(6%, 62%, 0) rotate(var(--turn)); }
+}
+
+@keyframes welcome-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes welcome-rule-in {
+  from { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes welcome-card-away {
+  to { opacity: 0; transform: translateY(-18px) scale(.98); }
+}
+
+@keyframes welcome-away {
+  from { visibility: visible; transform: translate3d(0, 0, 0); }
+  99% { visibility: visible; }
+  to { visibility: hidden; transform: translate3d(0, -101%, 0); }
+}

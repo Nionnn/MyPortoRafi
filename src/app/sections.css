@@ -1,0 +1,148 @@
+.pf-period {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+
+  color: var(--foreground-muted);
+}
+
+.pf-filter {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.pf-filter-btn {
+  padding: 9px 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--foreground-muted);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.pf-filter-btn:hover {
+  color: #ffffff;
+  border-color: rgba(47, 140, 255, 0.3);
+}
+
+.pf-filter-btn.is-active {
+  color: #ffffff;
+  border-color: rgba(47, 140, 255, 0.5);
+  background: rgba(22, 119, 255, 0.16);
+}
+
+.pf-timeline-card h3 {
+  margin-bottom: 6px;
+
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pf-timeline-role {
+  margin-bottom: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue-light);
+}
+
+.pf-timeline-role span {
+  color: var(--foreground-muted);
+  font-weight: 400;
+}
+
+.pf-timeline-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--foreground-muted);
+}
+
+/* ---------- CERTIFICATES ---------- */
+
+.pf-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pf-cert-thumb {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+
+  border-bottom: 1px solid var(--border);
+
+  background: rgba(8, 17, 31, 0.8);
+
+  color: rgba(47, 140, 255, 0.55);
+}
+
+.pf-cert-image {
+  object-fit: contain;
+  padding: 12px;
+  transition: transform .36s ease;
+}
+
+.pf-cert-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  padding: 18px;
+}
+
+.pf-cert-body h3 {
+  margin-bottom: 6px;
+
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pf-cert-issuer {
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--foreground-muted);
+}
+
+.pf-footer {
+  margin-top: 80px;
+  padding-top: 28px;
+
+  border-top: 1px solid var(--border);
+
+  text-align: center;
+
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--foreground-muted);
+}
