@@ -8,7 +8,7 @@ import {
 /* ---------- SOCIAL ---------- */
 
 export const publicContact = {
-  email: "rafiazek07@gmail.com",
+  email: "rafirb2005@gmail.com",
   whatsapp: "6281393959153",
   phoneLabel: "+62 813-9395-9153",
   github: "https://github.com/Nionnn",
